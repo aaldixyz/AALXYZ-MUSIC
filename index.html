@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a12">
+  <meta name="description" content="AALXYZ MUSIC - Every Song, Your Story.">
+  <title>AALXYZ MUSIC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="topbar">
+    <a class="brand" href="#" data-go="home">
+      <span class="brand-mark">AM</span>
+      <span>AALXYZ <b>MUSIC</b></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">◐</button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+
+    <section class="page active" id="page-home">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">MUSIC FOR EVERY MOMENT</p>
+          <h1>Listen Now<span>.</span></h1>
+          <p class="muted">Temukan musik untuk menemani harimu.</p>
+        </div>
+        <div class="avatar">AM</div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="pill">AALXYZ MUSIC</span>
+          <h2>Every Song,<br>Your Story.</h2>
+          <p>Musik yang menemani setiap cerita.</p>
+          <button class="primary-btn" id="exploreBtn">
+            Jelajahi musik →
+          </button>
+        </div>
+        <div class="hero-art">
+          <div class="art-disc"></div>
+          <div class="art-orbit"></div>
+          <span>AM<br>AALXYZ<br>MUSIC</span>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR COLLECTION</p>
+          <h2>Baru diputar</h2>
+        </div>
+        <button class="text-btn" data-go="library">Lihat semua</button>
+      </div>
+      <div id="recentList" class="track-list empty-state">
+        Belum ada lagu diputar.
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DISCOVER</p>
+          <h2>Mulai dari sini</h2>
+        </div>
+      </div>
+      <div class="quick-grid">
+        <button class="quick-card" data-go="search">
+          <span class="quick-icon">⌕</span>
+          <b>Cari musik</b>
+          <small>Temukan lagu online</small>
+        </button>
+        <button class="quick-card" data-go="local">
+          <span class="quick-icon">♫</span>
+          <b>Musik lokal</b>
+          <small>Putar file dari HP</small>
+        </button>
+        <button class="quick-card" data-go="queue">
+          <span class="quick-icon">☷</span>
+          <b>Next Up</b>
+          <small>Lihat antrean lagu</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="page" id="page-search">
+      <div class="page-title">
+        <p class="eyebrow">DISCOVER SOMETHING NEW</p>
+        <h1>Cari musik<span>.</span></h1>
+        <p class="muted">Every Song, Your Story.</p>
+      </div>
+
+      <form id="searchForm" class="search-form">
+        <span>⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Judul lagu atau nama artis..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit" id="searchButton">Cari</button>
+      </form>
+
+      <div id="artistSuggestions"
+           class="artist-suggestions"
+           role="listbox"></div>
+
+      <div class="notice">
+        Hasil pencarian berasal dari YouTube.
+      </div>
+
+      <div id="searchStatus" class="status-line">
+        Masukkan nama lagu atau artis untuk mulai mencari.
+      </div>
+      <div id="searchResults" class="track-list"></div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">POPULAR ARTISTS</p>
+          <h2>Artis populer</h2>
+        </div>
+      </div>
+
+      <div class="artist-grid">
+        <button class="artist-card" data-artist="Justin Bieber"><span>🎤</span>Justin Bieber</button>
+        <button class="artist-card" data-artist="Ariana Grande"><span>🎤</span>Ariana Grande</button>
+        <button class="artist-card" data-artist="Drake"><span>🎤</span>Drake</button>
+        <button class="artist-card" data-artist="The Weeknd"><span>🎤</span>The Weeknd</button>
+        <button class="artist-card" data-artist="Taylor Swift"><span>🎤</span>Taylor Swift</button>
+        <button class="artist-card" data-artist="Billie Eilish"><span>🎤</span>Billie Eilish</button>
+        <button class="artist-card" data-artist="Alan Walker"><span>🎤</span>Alan Walker</button>
+        <button class="artist-card" data-artist="Bruno Mars"><span>🎤</span>Bruno Mars</button>
+        <button class="artist-card" data-artist="Ed Sheeran"><span>🎤</span>Ed Sheeran</button>
+        <button class="artist-card" data-artist="SZA"><span>🎤</span>SZA</button>
+      </div>
+    </section>
+
+    <section class="page" id="page-library">
+      <div class="page-title">
+        <p class="eyebrow">ALL YOUR FAVORITES</p>
+        <h1>Library<span>.</span></h1>
+        <p class="muted">Koleksi musikmu dalam satu tempat.</p>
+      </div>
+      <div class="segmented">
+        <button class="segment active" data-library="all">Semua</button>
+        <button class="segment" data-library="favorites">Favorit</button>
+        <button class="segment" data-library="recent">Terakhir diputar</button>
+      </div>
+      <div id="libraryList" class="track-list empty-state">
+        Koleksimu masih kosong.
+      </div>
+    </section>
+
+    <section class="page" id="page-local">
+      <div class="page-title">
+        <p class="eyebrow">YOUR DEVICE</p>
+        <h1>Musik lokal<span>.</span></h1>
+        <p class="muted">Putar file audio dari HP.</p>
+      </div>
+      <label class="import-card" for="localFiles">
+        <span class="import-icon">＋</span>
+        <b>Import musik dari HP</b>
+        <small>Pilih file audio perangkatmu</small>
+        <span class="primary-btn">Pilih file audio</span>
+      </label>
+      <input id="localFiles" type="file" accept="audio/*" multiple hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ON THIS DEVICE</p>
+          <h2>File pilihanmu</h2>
+        </div>
+        <span id="localCount" class="count-label">0 lagu</span>
+      </div>
+      <div id="localList" class="track-list empty-state">
+        Belum ada file yang dipilih.
+      </div>
+    </section>
+
+    <section class="page" id="page-playlists">
+      <div class="page-title">
+        <p class="eyebrow">MADE BY YOU</p>
+        <h1>Playlists<span>.</span></h1>
+        <p class="muted">Buat kumpulan lagu favoritmu.</p>
+      </div>
+      <form id="playlistForm" class="playlist-form">
+        <input id="playlistName" maxlength="36"
+               placeholder="Nama playlist baru..." required>
+        <button class="primary-btn" type="submit">＋ Buat</button>
+      </form>
+      <div id="playlistList" class="playlist-grid empty-state">
+        Playlist buatanmu akan muncul di sini.
+      </div>
+    </section>
+
+    <section class="page" id="page-queue">
+      <div class="page-title">
+        <p class="eyebrow">UP NEXT</p>
+        <h1>Next Up<span>.</span></h1>
+        <p class="muted">Daftar lagu dalam antrean.</p>
+      </div>
+      <div class="queue-actions">
+        <span id="queueCount" class="count-label">0 lagu</span>
+        <button class="text-btn" id="clearQueue">Kosongkan antrean</button>
+      </div>
+      <div id="queueList" class="track-list empty-state">
+        Antrean masih kosong.
+      </div>
+    </section>
+
+  </main>
+
+  <div class="mini-player hidden" id="miniPlayer">
+    <div class="mini-cover" id="miniCover">♫</div>
+    <div class="mini-meta">
+      <b id="miniTitle">Belum ada lagu</b>
+      <small id="miniArtist">Pilih musik untuk mulai</small>
+    </div>
+    <button class="mini-control" id="miniPrev">|◀</button>
+    <button class="mini-control play-control" id="miniPlay">▶</button>
+    <button class="mini-control" id="miniNext">▶|</button>
+    <button class="mini-control" id="openPlayer">⌃</button>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button class="nav-item active" data-page="home"><span>⌂</span><small>Dengar</small></button>
+    <button class="nav-item" data-page="search"><span>⌕</span><small>Cari</small></button>
+    <button class="nav-item" data-page="library"><span>▤</span><small>Library</small></button>
+    <button class="nav-item" data-page="local"><span>♫</span><small>Lokal</small></button>
+    <button class="nav-item" data-page="playlists"><span>☷</span><small>Playlist</small></button>
+  </nav>
+</div>
+
+<div class="player-overlay" id="playerOverlay" aria-hidden="true">
+  <div class="player-sheet">
+    <div class="sheet-top">
+      <button id="closePlayer" class="icon-btn">⌄</button>
+      <span>NOW PLAYING</span>
+      <button id="playerQueue" class="icon-btn">☷</button>
+    </div>
+    <div class="large-cover" id="largeCover">
+      <div class="cover-symbol">AM</div>
+    </div>
+    <div class="now-meta">
+      <div>
+        <h2 id="nowTitle">Belum ada lagu</h2>
+        <p id="nowArtist" class="muted">Pilih musik untuk mulai</p>
+      </div>
+      <button id="favoriteBtn" class="favorite-btn">♡</button>
+    </div>
+    <div class="timeline">
+      <input type="range" id="seekBar" min="0" max="1000" value="0">
+      <div>
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button id="shuffleBtn" class="mode-btn">⤨</button>
+      <button id="prevBtn" class="big-control">|◀</button>
+      <button id="mainPlay" class="main-play">▶</button>
+      <button id="nextBtn" class="big-control">▶|</button>
+      <button id="repeatBtn" class="mode-btn">↻</button>
+    </div>
+    <div class="player-footer">
+      <span>♫ AALXYZ MUSIC PLAYER</span>
+      <span id="sourceLabel">ONLINE / LOCAL</span>
+    </div>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+<div id="youtubePlayerContainer" class="youtube-player-container"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
